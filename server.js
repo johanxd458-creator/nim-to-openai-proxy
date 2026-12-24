@@ -48,39 +48,38 @@ validateConfig();
 
 const MODEL_MAPPING = {
   'gpt-3.5-turbo': 'nvidia/nemotron-3.5-lightning-30b-a3b',
-  'gpt-4': 'nvidia/nemotron-3-ultra-550b-a55b',
-  'gpt-3.5': 'qwen/qwen4-35b-a3b',
-  'gpt-4-turbo': 'moonshotai/kimi-k3.1-pro',
-  'gpt-4o': 'moonshotai/kimi-k3.1-pro',
-  'claude-3-opus': 'nvidia/nemotron-3-ultra-550b-a55b',
-  'claude-3-sonnet': 'qwen/qwen4-35b-a3b',
-  'gemini-pro': 'nvidia/nemotron-3-ultra-550b-a55b',
-  'gemini-turbo': 'nvidia/nemotron-3.5-lightning-30b-a3b',
-  'gemini-turbo?': 'nvidia/nemotron-3.5-lightning-30b-a3b',
-  'gpt-3.5o': 'google/gemma-3-4b-it',
-  'gpt-4-flash': 'z-ai/glm-5.3-flash',
-  'glm-5.2': 'z-ai/glm-5.3-flash',
-  'mistral': 'nvidia/nemotron-3-ultra-550b-a55b',
-  'mistral-turbo': 'qwen/qwen4-35b-a3b',
-  'mistral-pro': 'qwen/qwen4-35b-a3b',
+  'gpt-4': 'nvidia/nemotron-3.5-super-vl-120b-a12b',
+  'gpt-3.5': 'nvidia/nemotron-3.5-super-vl-120b-a12b',
+  'gpt-4-turbo': 'nvidia/nemotron-3.5-super-vl-120b-a12b',
+  'gpt-4o': 'nvidia/nemotron-3.5-super-vl-120b-a12b',
+  'claude-3-opus': 'thinkingmachines/inkling-2-small',
+  'claude-3-sonnet': 'thinkingmachines/inkling-2-small',
+  'gemini-pro': 'nvidia/nemotron-3.5-super-vl-120b-a12b',
+  'gemini-turbo': 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning',
+  'gemini-turbo?': 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning',
+  'gpt-3.5o': 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning',
+  'gpt-4-flash': 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning',
+  'glm-5.2': 'nvidia/nemotron-3.5-super-vl-120b-a12b',
+  'mistral': 'nvidia/nemotron-3.5-super-vl-120b-a12b',
+  'mistral-turbo': 'nvidia/nemotron-3.5-super-vl-120b-a12b',
+  'mistral-pro': 'nvidia/nemotron-3.5-super-vl-120b-a12b',
   'mistral-nemo': 'nvidia/nemotron-3.5-lightning-30b-a3b',
-  'mistral-fast': 'minimaxai/minimax-m3.1-flash',
-  'google-light': 'google/gemma-3-12b-it',
-  'google-lightest': 'google/gemma-3-4b-it',
-  'google-lighter': 'google/gemma-3-4b-it',
-  'm2.7': 'minimaxai/minimax-m3.1-flash',
-  'm3': 'minimaxai/minimax-m3.1-flash',
-  'step-3.5-flash': 'stepfun-ai/step-5-preview',
-  'step-3.7-flash': 'stepfun-ai/step-5-preview'
+  'mistral-fast': 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning',
+  'google-light': 'nvidia/nemotron-3.5-super-vl-120b-a12b',
+  'google-lightest': 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning',
+  'google-lighter': 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning',
+  'm2.7': 'nvidia/nemotron-3.5-lightning-30b-a3b',
+  'm3': 'nvidia/nemotron-3.5-lightning-30b-a3b',
+  'step-3.5-flash': 'thinkingmachines/inkling-2-small',
+  'step-3.7-flash': 'thinkingmachines/inkling-2-small'
 };
 
-const DEFAULT_MODEL = 'nvidia/nemotron-3-ultra-550b-a55b';
+const DEFAULT_MODEL = 'nvidia/nemotron-3.5-super-vl-120b-a12b';
 
 const FALLBACK_MODELS = [
-  'nvidia/nemotron-3-ultra-550b-a55b',
-  'nvidia/nemotron-3.5-lightning-30b-a3b',
-  'qwen/qwen4-35b-a3b',
-  'z-ai/glm-5.3-flash'
+  'nvidia/nemotron-3.5-super-vl-120b-a12b',
+  'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning',
+  'nvidia/nemotron-3.5-lightning-30b-a3b'
 ];
 
 // ─── Middleware ─────────────────────────────────────────────────────────────

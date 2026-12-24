@@ -22,50 +22,43 @@ Node.js 24+, a NVAPI/Nim API key, a deployment platform (though if you follow th
 
 ### Model Mapping
 
-Any other model name is sent to `nvidia/nemotron-3-ultra-550b-a55b`.
+Any other model name is sent to `nvidia/nemotron-3.5-super-vl-120b-a12b`.
 
 | Alias | Backend Model |
 |---|---|
 | `gpt-3.5-turbo` | `nvidia/nemotron-3.5-lightning-30b-a3b` |
-| `gpt-4` | `nvidia/nemotron-3-ultra-550b-a55b` |
-| `gpt-3.5` | `qwen/qwen4-35b-a3b` |
-| `gpt-4-turbo` | `moonshotai/kimi-k3.1-pro` |
-| `gpt-4o` | `moonshotai/kimi-k3.1-pro` |
-| `claude-3-opus` | `nvidia/nemotron-3-ultra-550b-a55b` |
-| `claude-3-sonnet` | `qwen/qwen4-35b-a3b` |
-| `gemini-pro` | `nvidia/nemotron-3-ultra-550b-a55b` |
-| `gemini-turbo` | `nvidia/nemotron-3.5-lightning-30b-a3b` |
-| `gemini-turbo?` | `nvidia/nemotron-3.5-lightning-30b-a3b` |
-| `gpt-3.5o` | `google/gemma-3-4b-it` |
-| `gpt-4-flash` | `z-ai/glm-5.3-flash` |
-| `glm-5.2` | `z-ai/glm-5.3-flash` |
-| `mistral` | `nvidia/nemotron-3-ultra-550b-a55b` |
-| `mistral-turbo` | `qwen/qwen4-35b-a3b` |
-| `mistral-pro` | `qwen/qwen4-35b-a3b` |
+| `gpt-4` | `nvidia/nemotron-3.5-super-vl-120b-a12b` |
+| `gpt-3.5` | `nvidia/nemotron-3.5-super-vl-120b-a12b` |
+| `gpt-4-turbo` | `nvidia/nemotron-3.5-super-vl-120b-a12b` |
+| `gpt-4o` | `nvidia/nemotron-3.5-super-vl-120b-a12b` |
+| `claude-3-opus` | `thinkingmachines/inkling-2-small` |
+| `claude-3-sonnet` | `thinkingmachines/inkling-2-small` |
+| `gemini-pro` | `nvidia/nemotron-3.5-super-vl-120b-a12b` |
+| `gemini-turbo` | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` |
+| `gemini-turbo?` | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` |
+| `gpt-3.5o` | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` |
+| `gpt-4-flash` | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` |
+| `glm-5.2` | `nvidia/nemotron-3.5-super-vl-120b-a12b` |
+| `mistral` | `nvidia/nemotron-3.5-super-vl-120b-a12b` |
+| `mistral-turbo` | `nvidia/nemotron-3.5-super-vl-120b-a12b` |
+| `mistral-pro` | `nvidia/nemotron-3.5-super-vl-120b-a12b` |
 | `mistral-nemo` | `nvidia/nemotron-3.5-lightning-30b-a3b` |
-| `mistral-fast` | `minimaxai/minimax-m3.1-flash` |
-| `google-light` | `google/gemma-3-12b-it` |
-| `google-lightest` | `google/gemma-3-4b-it` |
-| `google-lighter` | `google/gemma-3-4b-it` |
-| `m2.7` | `minimaxai/minimax-m3.1-flash` |
-| `m3` | `minimaxai/minimax-m3.1-flash` |
-| `step-3.5-flash` | `stepfun-ai/step-5-preview` |
-| `step-3.7-flash` | `stepfun-ai/step-5-preview` |
-
-### Filter Guide
-
-| If your RP involves... | Avoid | Use instead |
-|---|---|---|
-| Dark themes, violence, mature content | `gpt-4o`, `gpt-4-flash`, `gpt-4-turbo` (They have high filters due to being based in China) | `mistral`, `gemini-pro`, `claude-3-opus` |
+| `mistral-fast` | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` |
+| `google-light` | `nvidia/nemotron-3.5-super-vl-120b-a12b` |
+| `google-lightest` | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` |
+| `google-lighter` | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` |
+| `m2.7` | `nvidia/nemotron-3.5-lightning-30b-a3b` |
+| `m3` | `nvidia/nemotron-3.5-lightning-30b-a3b` |
+| `step-3.5-flash` | `thinkingmachines/inkling-2-small` |
+| `step-3.7-flash` | `thinkingmachines/inkling-2-small` |
 
 ### Fallback Chain
 
 If your requested model fails, the proxy automatically tries:
 1. Requested model
-2. `nvidia/nemotron-3-ultra-550b-a55b`
-3. `nvidia/nemotron-3.5-lightning-30b-a3b`
-4. `qwen/qwen4-35b-a3b`
-5. `z-ai/glm-5.3-flash`
+2. `nvidia/nemotron-3.5-super-vl-120b-a12b`
+3. `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`
+4. `nvidia/nemotron-3.5-lightning-30b-a3b`
 
 ### Auth Guide
 I added auth middleware that wasn't present in the code I built upon. It uses an env var in your deployment. Use any secure string of 32+ characters, or generate one by hashing your NVAPI key. I recommend using an online hash tool or command to make a hash of your NVAPI key since the key is already complex as is, and a hash makes it more secure as it cannot be realistically reversed back to the NVAPI key. The first 32 characters of the hash are enough.
@@ -104,7 +97,6 @@ Set to `false` or remove to disable. Changes apply without redeploying.
 |---|---|---|
 | "All models failed" error | NIM API key invalid or expired | Regenerate key at build.nvidia.com |
 | Very slow responses | Large model or peak hours | Switch to `gemini-turbo` or `gpt-3.5o` |
-| Filter interrupts RP | Using Chinese-hosted model for mature content | Use `mistral`, `gemini-pro`, or `claude-3-opus` |
 | 404 on `/v1/chat/completions` | Auth mismatch | Verify `CLIENT_AUTH_KEY` matches between Railway and client |
 | "Failed to fetch (unk)" / "A network error occurred" | JanitorAI cached old proxy config after changing URL or model | **Reload the page** — changes don't apply until refresh |
 
