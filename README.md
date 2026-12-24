@@ -22,53 +22,43 @@ Node.js 24+, a NVAPI/Nim API key, a deployment platform (though if you follow th
 
 ### Model Mapping
 
-| Alias | Backend Model | Best For | Speed | Filters |
-|---|---|---|---|---|
-| `gpt-4-turbo` | `moonshotai/kimi-k2.6` | Deep, immersive RP | Medium | Medium-High |
-| `gpt-4` | `nvidia/nemotron-3-ultra-550b-a55b` | Immersive RP | Fast | Low |
-| `gpt-4o` | `deepseek-ai/deepseek-v4-pro` |
-| `gpt-4-flash` | `deepseek-ai/deepseek-v4-flash` | Fast, non-edgy RP | Fast | High |
-| `gpt-3.5o` | `nvidia/nemotron-mini-4b-instruct` | Lightweight RP, fast responses | Very Fast | Low |
-| `gemini-pro` | `nvidia/llama-3.3-nemotron-super-49b-v1.5` | Daily driver, low latency | Fast | Low |
-| `gemini-turbo` | `meta/llama-3.3-70b-instruct` | Fast general purpose | Fast | Low-Medium |
-| `gemini-turbo?` | `abacusai/dracarys-llama-3.1-70b-instruct` | Fine-tuned variant of above | Fast | Low-Medium |
-| `mistral` | `mistralai/mistral-large-3-675b-instruct-2512` | Best quality, unfiltered | Very Slow | Low |
-| `mistral-turbo` | `mistralai/mistral-medium-3.5-128b` | Fast fallback | Fast | Low |
-| `mistral-pro` | `mistralai/mistral-small-4-119b-2603` | Lightweight scenes | Very Fast | Low |
-| `mistral-fast` | `mistralai/ministral-14b-instruct-2512` | Fast, compact Mistral | Very Fast | Low |
-| `mistral-nemo` | `mistralai/mistral-nemotron` | Casual/anime RP | Fast | Low |
-| `claude-3-opus` | `openai/gpt-oss-120b` | Alternative to Chinese models | Medium | Low-Medium |
-| `claude-3-sonnet` | `openai/gpt-oss-20b` | Fast, distinct voice | Fast | Low-Medium |
-| `glm-5.2` | `z-ai/glm-5.2` | General purpose | Medium | Medium |
-| `gpt-3.5-turbo` | `nvidia/nemotron-3-super-120b-a12b` | Lightweight tasks | Fast | Low |
-| `gpt-3.5` | `qwen/qwen3.5-397b-a17b` | Qwen fallback | Medium | Medium |
-| `google-light` | `google/gemma-4-31b-it` | Short scenes, fast | Fast | Low-Medium |
-| `google-lighter` | `google/gemma-3n-e4b-it` | Mostly testing only | Very Fast | Low-Medium |
-| `google-lightest` | `google/gemma-2-2b-it` | Testing only | Extremely fast | Low |
-| `m2.7` | `minimaxai/minimax-m2.7` | Experimental | Medium | Unknown (to me) |
-| `m3` | `minimaxai/minimax-m3` | Experimental | fast | Unknown (to me) |
-| `step-3.5-flash` | `stepfun-ai/step-3.5-flash` | Chinese creative model | Fast | Medium |
-| `step-3.7-flash` | `stepfun-ai/step-3.7-flash` | Chinese creative model | Fast | Medium |
+Any other model name is sent to `nvidia/nemotron-3.5-super-vl-120b-a12b`.
 
-### Filter Guide
-
-| If your RP involves... | Avoid | Use instead |
-|---|---|---|
-| Dark themes, violence, mature content | `gpt-4o`, `gpt-4-flash`, `gpt-4-turbo` (They have high filters due to being based in China) | `mistral`, `gemini-pro`, `claude-3-opus` |
-| Fast responses needed | `mistral` (675B) | `gemini-pro`, `mistral-turbo`, `gpt-3.5o` |
-| Long context / memory | Anything under 30B | `gpt-4-turbo`, `mistral`, `gpt-4` |
-| Testing / very fast replies | — | `google-lightest`, `gpt-3.5o` |
+| Alias | Backend Model |
+|---|---|
+| `gpt-3.5-turbo` | `nvidia/nemotron-3.5-lightning-30b-a3b` |
+| `gpt-4` | `nvidia/nemotron-3.5-super-vl-120b-a12b` |
+| `gpt-3.5` | `nvidia/nemotron-3.5-super-vl-120b-a12b` |
+| `gpt-4-turbo` | `nvidia/nemotron-3.5-super-vl-120b-a12b` |
+| `gpt-4o` | `nvidia/nemotron-3.5-super-vl-120b-a12b` |
+| `claude-3-opus` | `thinkingmachines/inkling-2-small` |
+| `claude-3-sonnet` | `thinkingmachines/inkling-2-small` |
+| `gemini-pro` | `nvidia/nemotron-3.5-super-vl-120b-a12b` |
+| `gemini-turbo` | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` |
+| `gemini-turbo?` | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` |
+| `gpt-3.5o` | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` |
+| `gpt-4-flash` | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` |
+| `glm-5.2` | `nvidia/nemotron-3.5-super-vl-120b-a12b` |
+| `mistral` | `nvidia/nemotron-3.5-super-vl-120b-a12b` |
+| `mistral-turbo` | `nvidia/nemotron-3.5-super-vl-120b-a12b` |
+| `mistral-pro` | `nvidia/nemotron-3.5-super-vl-120b-a12b` |
+| `mistral-nemo` | `nvidia/nemotron-3.5-lightning-30b-a3b` |
+| `mistral-fast` | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` |
+| `google-light` | `nvidia/nemotron-3.5-super-vl-120b-a12b` |
+| `google-lightest` | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` |
+| `google-lighter` | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` |
+| `m2.7` | `nvidia/nemotron-3.5-lightning-30b-a3b` |
+| `m3` | `nvidia/nemotron-3.5-lightning-30b-a3b` |
+| `step-3.5-flash` | `thinkingmachines/inkling-2-small` |
+| `step-3.7-flash` | `thinkingmachines/inkling-2-small` |
 
 ### Fallback Chain
 
 If your requested model fails, the proxy automatically tries:
 1. Requested model
-2. `mistralai/mistral-medium-3.5-128b`
-3. `mistralai/mistral-small-4-119b-2603`
-4. `nvidia/llama-3.3-nemotron-super-49b-v1.5`
-5. `google/gemma-4-31b-it`
-
-All fallbacks are non-Chinese-hosted to avoid filter interruption mid-scene. These can be changed, but i found that these four work best as fallbacks.
+2. `nvidia/nemotron-3.5-super-vl-120b-a12b`
+3. `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`
+4. `nvidia/nemotron-3.5-lightning-30b-a3b`
 
 ### Auth Guide
 I added auth middleware that wasn't present in the code I built upon. It uses an env var in your deployment. Use any secure string of 32+ characters, or generate one by hashing your NVAPI key. I recommend using an online hash tool or command to make a hash of your NVAPI key since the key is already complex as is, and a hash makes it more secure as it cannot be realistically reversed back to the NVAPI key. The first 32 characters of the hash are enough.
@@ -106,8 +96,7 @@ Set to `false` or remove to disable. Changes apply without redeploying.
 | Problem | Likely Cause | Fix |
 |---|---|---|
 | "All models failed" error | NIM API key invalid or expired | Regenerate key at build.nvidia.com |
-| Very slow responses | Using `mistral` (675B) or Chinese models during peak hours | Switch to `gemini-pro`, `mistral-turbo`, or `gpt-3.5o` |
-| Filter interrupts RP | Using Chinese-hosted model for mature content | Use `mistral`, `gemini-pro`, or `claude-3-opus` |
+| Very slow responses | Large model or peak hours | Switch to `gemini-turbo` or `gpt-3.5o` |
 | 404 on `/v1/chat/completions` | Auth mismatch | Verify `CLIENT_AUTH_KEY` matches between Railway and client |
 | "Failed to fetch (unk)" / "A network error occurred" | JanitorAI cached old proxy config after changing URL or model | **Reload the page** — changes don't apply until refresh |
 
