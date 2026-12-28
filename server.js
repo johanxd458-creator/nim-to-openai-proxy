@@ -296,11 +296,13 @@ app.post('/v1/chat/completions', async (req, res) => {
     const baseRequest = {
       messages,
       temperature: temperature ?? 0.7,
-      max_tokens: Math.min(max_tokens ?? 2048, MAX_TOKENS_LIMIT),
+      max_tokens: Math.min(max_tokens > 0 ? max_tokens : 2048, MAX_TOKENS_LIMIT),
       stream: stream || false,
-      extra_body: ENABLE_THINKING_MODE
-        ? { chat_template_kwargs: { thinking: true } }
-        : undefined
+      // Thinking is off unless enabled: it spends max_tokens before the reply starts
+      chat_template_kwargs: {
+        enable_thinking: ENABLE_THINKING_MODE,
+        thinking: ENABLE_THINKING_MODE
+      }
     };
 
     const { response, model: usedModel } = await callWithFallback(baseRequest, modelChain);
