@@ -84,7 +84,7 @@ After deploying, you can set these in Railway's **Variables** tab:
 | Variable | Value | Effect |
 |---|---|---|
 | `SHOW_REASONING` | `true` | Shows model reasoning in `<thinking>` tags |
-| `ENABLE_THINKING_MODE` | `true` | Sends thinking parameters to supported models |
+| `ENABLE_THINKING_MODE` | `true` | Lets models think before replying (off by default; thinking counts against max tokens) |
 | `DISCORD_WEBHOOK_URL` | Webhook URL | Alerts you when models fail validation |
 | `SKIP_VALIDATION` | `true` | Disables startup model checks |
 
