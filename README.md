@@ -77,6 +77,10 @@ You can check the status of your proxy with the "/health" endpoint, and a list o
 Your actual chat endpoint is in "/v1/chat/completions", and is the one you use in Janitor AI/SillyTavern or whatever platform you use.
 The client never sees your NVAPI key, which is why we don't use it as the auth, since the whole point of the auth configuration is so that your NVAPI key is not stored on your client.
 
+### Sampling Settings
+
+The proxy passes `temperature`, `top_p`, `top_k`, `frequency_penalty` and `repetition_penalty` from your client to the model. A `top_k` of 0 means off.
+
 ### Optional Environment Variables
 
 After deploying, you can set these in Railway's **Variables** tab:
