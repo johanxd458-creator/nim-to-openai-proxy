@@ -79,7 +79,7 @@ The client never sees your NVAPI key, which is why we don't use it as the auth, 
 
 ### Sampling Settings
 
-The proxy passes `temperature`, `top_p`, `top_k`, `frequency_penalty` and `repetition_penalty` from your client to the model. A `top_k` of 0 means off.
+The proxy passes `temperature`, `top_p`, `top_k`, `frequency_penalty` and `repetition_penalty` from your client to the model. A 0 in `top_p`, `top_k` or `repetition_penalty` means off.
 
 ### Optional Environment Variables
 

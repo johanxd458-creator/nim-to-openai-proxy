@@ -303,10 +303,10 @@ app.post('/v1/chat/completions', async (req, res) => {
       max_tokens: Math.min(max_tokens > 0 ? max_tokens : 2048, MAX_TOKENS_LIMIT),
       stream: stream || false,
       // Sampling settings are forwarded only when the client sends them
-      top_p: top_p ?? undefined,
-      top_k: top_k > 0 ? top_k : undefined, // 0 means off
+      top_p: top_p > 0 ? top_p : undefined,
+      top_k: top_k > 0 ? top_k : undefined, // 0 means off (also for top_p and repetition_penalty)
       frequency_penalty: frequency_penalty ?? undefined,
-      repetition_penalty: repetition_penalty ?? undefined,
+      repetition_penalty: repetition_penalty > 0 ? repetition_penalty : undefined,
       // Thinking is off unless enabled: it spends max_tokens before the reply starts
       chat_template_kwargs: {
         enable_thinking: ENABLE_THINKING_MODE,
